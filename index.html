@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sana Bir Mesajım Var ✨</title>
+  <style>
+    /* Genel Tasarım */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body, html { width: 100%; height: 100%; background-color: #F7E1D7; color: #4A3E3D; overflow: hidden; position: relative; }
+    
+    /* Arka Plan Parıltıları */
+    .bg-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+    .sparkle { position: absolute; bottom: -50px; font-size: 24px; opacity: 0.6; animation: floatUpAndRotate 8s linear infinite; }
+    @keyframes floatUpAndRotate {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+    }
+    
+    /* Post Kaydırma Yapısı */
+    .insta-container { width: 100%; height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; position: relative; z-index: 2; }
+    .insta-post { width: 100%; height: 100%; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; position: relative; text-align: center; background: transparent; }
+    
+    /* Üst Bar */
+    .insta-header { position: absolute; top: 15px; width: 90%; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 1.1rem; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px; }
+    
+    /* Gül Veren Figür Alanı */
+    .ascii-art {
+      font-family: monospace;
+      white-space: pre;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      color: #C25959;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+    }
+    
+    /* Metin Blokları */
+    .quote-text { font-style: italic; font-weight: bold; color: #C25959; font-size: 1.35rem; margin-bottom: 15px; padding: 0 15px; line-height: 1.5; text-shadow: 1px 1px 2px rgba(255,255,255,0.6); }
+    .song-line { font-size: 1.3rem; margin-bottom: 15px; color: #E8A0BF; text-shadow: 0 0 5px #DEA4A4; }
+    .question-text { font-size: 1.1rem; font-weight: 500; color: #4A3E3D; margin-top: 10px; font-style: italic; padding: 0 10px; }
+    
+    /* Butonlar ve Konteyner */
+    .btn-container { display: flex; gap: 20px; margin-top: 30px; position: relative; width: 100%; justify-content: center; height: 60px; }
+    button { padding: 12px 30px; border: none; border-radius: 25px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; z-index: 10; position: relative; }
+    #yesBtn { background-color: #DEA4A4; color: white; box-shadow: 0 4px 10px rgba(222, 164, 164, 0.4); }
+    #noBtn { background-color: #EAEAEA; color: #777; position: absolute; }
+    
+    /* Spotify Butonu */
+    .spotify-btn { background-color: #1DB954; color: white; text-decoration: none; padding: 12px 25px; border-radius: 25px; font-weight: bold; display: inline-flex; align-items: center; gap: 10px; margin-top: 15px; box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3); z-index: 10; cursor: pointer; border: none; font-size: 1rem; }
+    
+    .hidden { display: none !important; }
+    .result-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #F7E1D7; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 25px; z-index: 100; }
+    
+    /* Kalp Efekti */
+    .neon-heart { position: fixed; color: #FF2E63; font-size: 24px; pointer-events: none; transform: translate(-50%, -50%); animation: floatUp 1s ease-out forwards; text-shadow: 0 0 8px #FF2E63, 0 0 15px #FF2E63; z-index: 9999; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -120px) scale(1.4); } }
+    
+    .scroll-hint { position: absolute; bottom: 20px; font-size: 0.9rem; color: #A89591; animation: bounce 1.5s infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  </style>
+</head>
+<body>
+
+  <!-- Arka Plan Parıltıları -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Ana İçerik Kaydırma Alanı -->
+  <div class="insta-container" id="mainContainer">
+    
+    <!-- POST 1 -->
+    <div class="insta-post">
+      <div class="insta-header"><span>@sevvaltopuz34</span> <span>•••</span></div>
+      <h2>Quando yu da dinlesen Rapsodi İstanbul u seçtim ... 🎧</h2>
+      <p style="margin-bottom: 10px;">Spotify koydum arkadan dinle belki daha romantik olur dkk sjsjsj 😌</p>
+      
+      <!-- Spotify Butonu -->
+      <button onclick="openSpotify(event)" class="spotify-btn">🎵 Şarkıyı Aç & Dinle</button>
+      
+      <div class="scroll-hint" style="margin-top: 30px;">Şarkıyı açtıysan aşağı kaydır ➔</div>
+    </div>
+
+    <!-- POST 2 -->
+    <div class="insta-post">
+      <div class="insta-header"><span>@sevvaltopuz34</span> <span>•••</span></div>
+      
+      <div class="ascii-art">
+👩
+👨🌹ノl>
+  |/       ▲`
+  |┑      ∥
+/ 
+      </div>
+      
+      <p class="quote-text">"SENİ ALIP ANKARA YA GİTSEM ANKARA YA DENİZ GETİRDİM DİCEK KADAR ETKİLEYİCİ GÖZLERİN VARRR"</p>
+      <div class="song-line">══════ 🎧 ══════</div>
+      <div class="question-text">Madem öyle, sence benim seninle birlikte gitmek istediğim ilk deniz kenarı neresi?</div>
+      
+      <div class="scroll-hint">Aşağı kaydırmaya devam et ➔</div>
+    </div>
+
+    <!-- POST 3 -->
+    <div class="insta-post" id="quizPost">
+      <div class="insta-header"><span>İlerisi için bir niyetim</span></div>
+      <h2>Sınav bittiği zaman iseee ...</h2>
+      <p>Eğer dediğin gibi birbirimizi daha iyi tanırsak ettiğim ilk çıkma teklifi ne nazaran ikincisini daha vakitli daha anlaşılır ve bir anda şaak diye etmemeyi planlıyorum. 🥺</p>
+      
+      <div class="btn-container" id="btnContainer">
+        <button id="yesBtn">Yenur omega5😋</button>
+        <button id="noBtn">Yooq 🤫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAŞARILI SONUÇ EKRANI -->
+  <div class="result-screen hidden" id="successScreen">
+    <h2 style="font-size: 2rem; margin-bottom: 20px;">YİYELİM O ZAMAN AFİYET OLSUUUN ✍️😋😋😋</h2>
+    <p style="font-size: 1.3rem; line-height: 1.8; font-weight: 500;">"Günnaydın şevallcim 🙃"</p>
+  </div>
+
+  <script>
+    // Güvenli ve Çökmeyi Önleyen Spotify Açma Fonksiyonu
+    function openSpotify(event) {
+      if(event) event.stopPropagation(); 
+      
+      const trackId = "41f5e8f47c324c16b535804473855734"; // Teoman - Rapsodi İstanbul
+      
+      // Güvenli yönlendirme linki
+      window.open(`https://open.spotify.com/track/${trackId}`, '_blank');
+    }
+
+    // Arka Plan Parıltıları
+    const bgContainer = document.getElementById('bgParticles');
+    const emojis = ['💖', '✨', '🌸', '💝', '😍'];
+    for (let i = 0; i < 35; i++) { createBackgroundSparkle(); }
+    
+    function createBackgroundSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      sparkle.style.animationDelay = (Math.random() * 7) + 's';
+      sparkle.style.fontSize = (Math.random() * 15 + 15) + 'px';
+      bgContainer.appendChild(sparkle);
+      sparkle.addEventListener('animationend', () => { sparkle.remove(); createBackgroundSparkle(); });
+    }
+
+    // Kalp Efekti
+    document.addEventListener('click', function(e) {
+      if (e.target.tagName !== 'BUTTON' && !e.target.closest('.spotify-btn') && !e.target.closest('#yesBtn') && !e.target.closest('#noBtn')) {
+        createHeart(e.clientX, e.clientY);
+      }
+    });
+
+    function createHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.classList.add('neon-heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 1000);
+    }
+
+    // Kaçan Buton Mantığı
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const container = document.getElementById('btnContainer');
+
+    function moveButton(event) {
+      if(event) event.stopPropagation();
+      const randomX = Math.floor(Math.random() * (container.clientWidth - noBtn.clientWidth - 40)) + 20;
+      const randomY = Math.floor(Math.random() * 60) - 30; 
+      
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('touchstart', function(e) { e.preventDefault(); e.stopPropagation(); moveButton(e); });
+
+    // Başarı Ekranı Geçişi
+    yesBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('mainContainer').classList.add('hidden');
+      document.getElementById('successScreen').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
